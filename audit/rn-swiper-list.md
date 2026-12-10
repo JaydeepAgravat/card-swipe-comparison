@@ -1,0 +1,62 @@
+# rn-swiper-list 3.0.0: source audit
+
+What the code says, read from the npm tarball's `src/` (on unpkg: [Swiper.tsx][sw], [SwiperCard/index.tsx][card], [hooks/useSwipeControls.ts][hook], [index.ts][types]). Line numbers refer to those files. **To test** marks a reading that needs a device run before it goes into the matrix.
+
+[sw]: https://unpkg.com/rn-swiper-list@3.0.0/src/Swiper.tsx
+[card]: https://unpkg.com/rn-swiper-list@3.0.0/src/SwiperCard/index.tsx
+[hook]: https://unpkg.com/rn-swiper-list@3.0.0/src/hooks/useSwipeControls.ts
+[types]: https://unpkg.com/rn-swiper-list@3.0.0/src/index.ts
+
+## How it works
+
+- Function components on **react-native-gesture-handler**, **Reanimated** and **react-native-worklets**. They are listed as both `dependencies` and `peerDependencies`, all at `*` (any version). Versions to install are therefore the app's choice; the comparison app pins them.
+- **Drag runs on the UI thread.** `Gesture.Pan().onUpdate` writes shared values in a worklet ([card] 224–249); card transforms come from `useAnimatedStyle` ([card] 363–394). A busy JavaScript thread should not stop a drag or a fly-out. **To test** (stress row "JS blocked").
+- `onSwipeActive` is sent to the JavaScript thread on every drag frame when you pass it ([card] 228). It gets no arguments.
+- **Size:** distance ranges default to a third of the screen (`Dimensions.get('screen')`, [sw] 15, 42–53), not the deck's own size.
+
+## Rendering
+
+- **Every item in `data` is mounted.** `data.slice(initialIndex).map(...)` renders one `SwiperCard` per remaining item ([sw] 144–222), each with a `GestureDetector` and several animated styles. `prerenderItems` only sets far cards' opacity to 0 ([card] 366–374); they stay mounted. A ref is created per item ([hook] 31–38). **To test:** views mounted and time to first card for 5,000 items.
+- Cards behind scale down 0.07 each ([card] 375). That value is fixed: no prop for scale or vertical offset.
+- Scale and rotation are on the same view ([card] 383–392).
+
+## Gestures
+
+- **Distance commit:** the drag must reach the end of `translateXRange` (default ±screen width / 3), or vertically beyond screen height / 3 ([card] 233–248).
+- **Velocity commit:** only if `swipeVelocityThreshold` is set; it has no default ([sw] 70, [card] 293). It commits in the direction of the release velocity, horizontal checked first, without comparing it with the drag direction ([card] 293–317). **To test:** a flick back toward the center.
+- **Two `onFinalize` handlers** are chained on the pan gesture ([card] 250 and 288). **To test** which one runs (and whether `onSwipeEnd` fires once or twice).
+- Disabled direction: that branch is skipped and the card springs back ([card] 266–285, 353–360).
+- No `horizontalSwipe` / `verticalSwipe` props and no gesture offsets set. **To test:** inside a vertical ScrollView.
+- **Next card draggable at once:** a commit increments `activeIndex` immediately ([card] 100, 118, 136, 154), and the next card's pan checks only `activeIndex` ([card] 226–227).
+- Tap: `onPress()` with no index ([card] 213–217), raced against the pan ([card] 430).
+
+## Swipes from code and undo
+
+- `swipeLeft/Right/Top/Bottom()` on the ref ([sw] 102–111) return nothing.
+- **To test, possible double step:** the ref method calls the card's `swipeRight()`, which schedules `activeIndex.value++` on the UI thread ([card] 95–101), and then `updateActiveIndex()`, which increments `activeIndex` again ([hook] 40–51, 53–60). Gesture swipes take only the first path.
+- `swipeBack()` springs the previous card back to the center ([hook] 97–117, [card] 165–178), with any number of steps.
+- `loop`: handled only in `updateActiveIndex`, the ref path ([hook] 42–47), where it springs every card back at once. **To test:** looping after gesture swipes.
+- No jump-to-index method. `initialIndex` is read at mount ([sw] 79–83).
+
+## Callbacks
+
+- Direction callbacks `onSwipeLeft(index)` etc. fire **at release**, before the fly-out ([card] 94, 112, 130, 148). They get the index, not the item.
+- `onIndexChange(index)` and `onSwipedAll()` come from animated reactions on `activeIndex` ([sw] 113–136).
+- `onSwipeStart`, `onSwipeEnd` ([card] 222, 253, 291).
+- No aborted-swipe callback.
+
+## Cards and data
+
+- `keyExtractor(item, index)` ([sw] 151).
+- **`data` changes:** refs are rebuilt ([hook] 31–38); `activeIndex` is not moved. **To test:** prepending an item.
+
+## Look
+
+- Overlay labels: a component per direction ([types] 62–65), opacity interpolated per direction with configurable ranges ([card] 435–470, `OverlayLabel.tsx`).
+- Rotation: `rotateInputRange` / `rotateOutputRange`, default ±π/20 rad (9°) at a third of the screen width ([sw] 44–45).
+- **Flip card:** `FlippedContent` and `flipCard()`, around x or y ([card] 180–185, 396–428). Not in the other two libraries.
+- Per-direction spring configs for fly-outs and returns ([sw] 61–66).
+
+## Not present
+
+No accessibility props or actions. Animations set `reduceMotion: ReduceMotion.Never` ([card] 98 and others), so they run even when the system's reduce motion setting is on. No right-to-left handling. TypeScript types are bundled; they import a type from a Reanimated internal path ([types] 4).
