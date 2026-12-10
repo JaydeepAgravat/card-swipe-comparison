@@ -96,3 +96,9 @@ Each feature row in the matrix is one Maestro flow in `flows/`, the same file fo
 **What changed.** `Finite 3` (swap the cards of a mounted 50-card deck for 3) is gone. Home gets a `Deck 3` button that opens the Deck screen with 3 cards from the start, and `f10-finished` uses it. `f07-jump` loses an `assertNotVisible` step that ran before the "Unsupported" note could render; the index check decides the row.
 
 **Why.** Swapping the cards mixes "the deck finished" with "the cards changed", which `f13-prepend` already tests. In the rn-swiper-list trial the deck-finished callback did not fire after the swap, and the run could not say which of the two was the cause. A fresh deck tests one thing.
+
+### 4. 2026-12-10: harness errors are not results; one flow run at a time
+
+**What changed.** Each run is now marked P (passed), F (a step of the flow failed) or E (Maestro itself failed: its driver did not start or install, the device was lost, or the run was cut off). An E is a harness error: the flow is rerun, and an E never counts as a "No". Flow runs go one at a time across all devices (`scripts/queue.sh`); builds may still run alongside.
+
+**Why.** In trials, running flows on the iOS simulator and the Android emulator at the same time, while apps were building, gave driver start time-outs, a failed driver install on the emulator and cut-off runs. Under the old rule those would have been counted as F. Two Expo builds also left an "Open in …?" system prompt on the simulator (from `expo run:ios` opening the app by deep link), which blocked every flow of the next app. Expo builds are now installed with `xcrun simctl install` and the prompt is checked for before a run.

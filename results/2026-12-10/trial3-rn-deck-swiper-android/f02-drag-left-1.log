@@ -1,0 +1,11 @@
+Running on Pixel_10
+ > Flow f02-drag-left
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Swipe from (65%, 40%) to (5%, 42%) in 500 ms... COMPLETED
+Assert that "Last: left p0" is visible... COMPLETED
+Assert that "Index: 1" is visible... COMPLETED

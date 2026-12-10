@@ -1,0 +1,8 @@
+Running on Pixel_10
+ > Flow f04-drag-bottom
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Tap on "Deck"...
+==== Debug output (logs & screenshots) ====
+
+<repo>/results/2026-12-10/rn-deck-swiper-android/f04-drag-bottom-3/.maestro/tests/2026-12-10_123151

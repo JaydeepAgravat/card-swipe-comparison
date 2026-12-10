@@ -1,0 +1,12 @@
+Running on Pixel_10
+ > Flow f10-finished
+Launch app "${APP_ID}" with clear state... COMPLETED
+Tap on "Deck 3"... COMPLETED
+Assert that "Index: 0" is visible... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Last: right p0" is visible... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Last: right p1" is visible... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Last: right p2" is visible... COMPLETED
+Assert that ".*All: 1 .*" is visible... COMPLETED

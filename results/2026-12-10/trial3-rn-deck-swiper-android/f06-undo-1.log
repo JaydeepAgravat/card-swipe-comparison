@@ -1,0 +1,16 @@
+Running on Pixel_10
+ > Flow f06-undo
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Index: 1" is visible... COMPLETED
+Wait for animation to end within 2000 ms... COMPLETED
+Tap on "Undo"... COMPLETED
+Assert that "Index: 0" is visible... COMPLETED
+Wait for animation to end within 2000 ms... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Last: right p0" is visible... COMPLETED

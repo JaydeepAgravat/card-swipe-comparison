@@ -1,0 +1,11 @@
+Running on Pixel_10
+ > Flow f12-tap
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Tap on point (50%, 40%)... COMPLETED
+Assert that ".*Tap: 1" is visible... COMPLETED
+Assert that "Index: 0" is visible... COMPLETED

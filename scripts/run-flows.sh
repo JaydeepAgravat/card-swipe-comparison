@@ -1,9 +1,12 @@
 #!/bin/sh
 # Runs every flow against one installed app and writes results/<date>/<app>-<platform>.md.
 #   scripts/run-flows.sh <app> <ios|android> [device id]
-# Feature flows (f*) must pass 3 times in a row (METHODOLOGY 4). Stress flows (s*) run once; the readout
+# Feature flows (f*) must pass 3 times in a row (METHODOLOGY 4). P pass, F an assertion failed, E Maestro itself
+# failed (driver start, device lost): E is a harness error and the flow is rerun, never counted. Stress flows (s*) run once; the readout
 # text on screen after each is saved as the result.
 set -u
+# Driver start can be slow on a busy machine; a start failure is a harness error (E), not a result.
+export MAESTRO_DRIVER_STARTUP_TIMEOUT=${MAESTRO_DRIVER_STARTUP_TIMEOUT:-180000}
 app=$1; platform=$2; device=${3:-}
 case $app in
   rn-deck-swiper) id=com.cardswipecompare.deckswiper ;;
@@ -23,10 +26,13 @@ echo "|---|---|---|" >> "$report"
 for f in "$root"/flows/f*.yaml; do
   name=$(basename "$f" .yaml)
   if [ "$platform" = ios ] && [ "$name" = f11-flick ]; then echo "| $name | 0 | by hand on iOS |" >> "$report"; continue; fi
-  runs=""; result=Yes
+  runs=""
   for n in 1 2 3; do
-    if maestro $dev test -e APP_ID=$id --debug-output "$out/$name-$n" "$f" > "$out/$name-$n.log" 2>&1; then runs="${runs}P"; rm -rf "$out/$name-$n"; else runs="${runs}F"; result=No; fi
+    if maestro $dev test -e APP_ID=$id --debug-output "$out/$name-$n" "$f" > "$out/$name-$n.log" 2>&1; then runs="${runs}P"; rm -rf "$out/$name-$n"
+    elif grep -q "FAILED" "$out/$name-$n.log"; then runs="${runs}F"
+    else runs="${runs}E"; fi
   done
+  case $runs in PPP) result=Yes ;; *E*) result="harness error, rerun" ;; *) result=No ;; esac
   echo "| $name | $runs | $result |" >> "$report"
 done
 echo "" >> "$report"
