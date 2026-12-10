@@ -65,6 +65,12 @@ What the code says, read from the npm tarball's `src/` (on unpkg: [Swiper.tsx][s
 - **Vertical drag inside a scroll view** did not scroll the parent, with top and bottom swipes disabled (3 of 3 trials). Matches the source: there is no axis option.
 - **Three quick button presses** swiped three cards, `Index: 3` (one trial). The possible double step from the source reading did not show here.
 
+## Seen in recorded runs (2026-12-10, simulator and emulator)
+
+- **`onSwipedAll` keeps firing after the last card.** It does not fire once: on a 3-card deck the readout showed `All: 574` (iOS) and `All: 517` (Android) at the f10 check, 3 of 3 runs on each. With drag swipes on iOS it went from 1,307 to 2,193 in 5 s while the finished deck was on screen, about 177 calls a second. Source: the reaction in `Swiper.tsx` L113-123 calls `onSwipedAll` whenever it runs and `activeIndex >= data.length`, without comparing with the previous value. Our adapter passes a stable `data` array (React state) and an ordinary inline callback. Not reported upstream as of 2026-12-10 (searched the issues for `onSwipedAll`).
+- **Scroll screen:** a vertical drag scrolled the parent on Android (f14 PPP) but not on iOS (f14 FFF).
+- **5,000 items, first card:** 13.2 s on the iOS simulator, 49 ms on the Android emulator. A gap this large is to be checked on the phones (phase 4) before it is published.
+
 ## Not present
 
 No accessibility props or actions. Animations set `reduceMotion: ReduceMotion.Never` ([card] 98 and others), so they run even when the system's reduce motion setting is on. No right-to-left handling. TypeScript types are bundled; they import a type from a Reanimated internal path ([types] 4).

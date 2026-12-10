@@ -56,6 +56,10 @@ What the code says. Anything marked **To test** is a reading of the code that st
 - **Making `cards` shorter can throw.** With `swipeBackCard` on, the previous card's index is kept in state ([L18–22][L18]) and not recomputed when `cards` changes. Going from 50 cards to 3 at index 0 leaves it at 49, so `renderSwipeBackCard` calls `renderCard(undefined)` and `keyExtractor(undefined)` ([L808–820][L808]). A `keyExtractor` written to the typings (`card => card.id`) throws and the app quits. The comparison app's `keyExtractor` tolerates `undefined` so this bug does not decide other rows.
 - **To test:** in a vertical scroll view with `verticalSwipe={false}`, a vertical drag on the card scrolled the parent and also fired `onSwipedAborted` and `onTapCard` once each (seen once, iOS simulator).
 
+## Seen in recorded runs (2026-12-10, simulator and emulator)
+
+- f11 flick: No on Android (FFF), as the source says (commit by distance only). f13 prepend: No on both (the top card is tracked by index). f15 leave screen: No on both (the InteractionManager crash on unmount).
+
 ## Not present
 
 No accessibility props or actions. No reduced-motion handling. No right-to-left handling. TypeScript types are bundled (`index.d.ts`).

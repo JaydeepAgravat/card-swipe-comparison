@@ -102,3 +102,8 @@ Each feature row in the matrix is one Maestro flow in `flows/`, the same file fo
 **What changed.** Each run is now marked P (passed), F (a step of the flow failed) or E (Maestro itself failed: its driver did not start or install, the device was lost, or the run was cut off). An E is a harness error: the flow is rerun, and an E never counts as a "No". Flow runs go one at a time across all devices (`scripts/queue.sh`); builds may still run alongside.
 
 **Why.** In trials, running flows on the iOS simulator and the Android emulator at the same time, while apps were building, gave driver start time-outs, a failed driver install on the emulator and cut-off runs. Under the old rule those would have been counted as F. Two Expo builds also left an "Open in …?" system prompt on the simulator (from `expo run:ios` opening the app by deep link), which blocked every flow of the next app. Expo builds are now installed with `xcrun simctl install` and the prompt is checked for before a run.
+
+### 5. 2026-12-10: `apps-v1` tagged after the first recorded run, not before
+
+Amendment 2 says the apps are tagged `apps-v1` before the runs that count. The tag was placed after the 2026-12-10 serial run instead. The run still counts, for this reason: the builds it used were made from app source at commit f3774ed, and `apps/`, `shared/` and `vendor/` have not changed since (`git log -- apps shared vendor`). `apps-v1` points at a commit whose app source is identical. The build hashes are in `results/2026-12-10/BUILDS.md`. Later runs must use builds with those hashes, or a new tag with its own amendment.
+

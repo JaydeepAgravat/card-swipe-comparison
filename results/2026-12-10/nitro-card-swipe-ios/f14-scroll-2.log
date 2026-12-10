@@ -1,0 +1,13 @@
+Running on iPhone 17 Pro - iOS 26.5 - 925F910C-98A6-404E-848C-EB9E9EACB16C
+ > Flow f14-scroll
+Launch app "${APP_ID}" with clear state... COMPLETED
+Assert that "Big deck" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Tap on "Scroll"... COMPLETED
+Assert that "Top marker" is visible... COMPLETED
+Swipe from (50%, 85%) to (50%, 30%) in 1500 ms... COMPLETED
+Wait for animation to end within 2000 ms... COMPLETED
+Assert that "Top marker" is not visible... COMPLETED
+Assert that "Index: 0" is visible... COMPLETED
+Swipe from (30%, 25%) to (95%, 27%) in 400 ms... COMPLETED
+Assert that "Last: right p0" is visible... COMPLETED

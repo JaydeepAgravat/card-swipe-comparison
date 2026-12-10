@@ -1,0 +1,19 @@
+Running on Pixel_10
+ > Flow f13-prepend
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Assert that "Big deck" is visible... COMPLETED
+  Wait for animation to end within 3000 ms... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Index: 1" is visible... COMPLETED
+Tap on "Right"... COMPLETED
+Assert that "Index: 2" is visible... COMPLETED
+Wait for animation to end within 2000 ms... COMPLETED
+Tap on "Prepend"... COMPLETED
+Wait for animation to end within 2000 ms... COMPLETED
+Tap on "Left"... COMPLETED
+Assert that "Last: left p2" is visible... COMPLETED

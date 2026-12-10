@@ -1,0 +1,25 @@
+Running on Pixel_10
+ > Flow f11-flick
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Assert that "Big deck" is visible... COMPLETED
+  Wait for animation to end within 3000 ms... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Swipe from (45%, 40%) to (65%, 40%) in 60 ms... COMPLETED
+Assert that "Last: right p0" is visible... FAILED
+
+Assertion is false: "Last: right p0" is visible
+
+Assertion '"Last: right p0" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+<repo>/results/2026-12-10/rn-deck-swiper-android/f11-flick-1/.maestro/tests/2026-12-10_135122

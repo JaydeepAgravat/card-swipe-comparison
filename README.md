@@ -12,7 +12,7 @@ A reproducible comparison of three card swipe libraries:
 
 ## Status
 
-Phase 3 of 7: the three example apps and the shared flows are written; first runs on the iOS simulator and Android emulator are in progress. Nothing has been measured on a physical phone yet.
+Phase 3 of 7 done: the three apps are frozen at tag `apps-v1`, and the feature flows have been recorded on the iOS simulator and Android emulator (`MATRIX-DRAFT.md`, section E). Next: the physical phones (phase 4). Nothing has been measured on a physical phone yet.
 
 | | |
 |---|---|

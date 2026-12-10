@@ -1,0 +1,8 @@
+Running on iPhone 17 Pro - iOS 26.5 - 925F910C-98A6-404E-848C-EB9E9EACB16C
+ > Flow s02-big-deck
+Launch app "${APP_ID}" with clear state... COMPLETED
+Assert that "Big deck" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Tap on "Big deck"... COMPLETED
+Assert that "First card: \d+ ms" is visible... COMPLETED
+Take screenshot s02-big-deck... COMPLETED

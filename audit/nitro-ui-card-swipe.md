@@ -44,6 +44,7 @@ Our own package, read with the same questions as the other two. Files are `packa
 
 ## Seen in trial runs (not yet recorded results)
 
+- **Three quick swipes from code move two cards (s01-triple).** `MAX_FLIGHTS = 2` (`Engine.ts` L76): a third `swipe()` while two cards are still flying returns `false` and does nothing (L362). The other two packages swiped all 3. This is documented (CHANGELOG, `guides/buttons-and-undo.mdx`), but it is still a difference, and the matrix shows it as one.
 - **Lost taps on Android, not reproduced.** In two trial runs the Home screen's `Deck` button ignored Maestro's tap. Both runs started right after earlier Maestro runs had been killed mid-flow. With a fresh Maestro session the same flow passed 3 of 3, and 6 of 6 direct `adb shell input tap` taps after `pm clear` worked. Recorded as a harness error; the recorded runs will show whether it comes back.
 
 ## Not present

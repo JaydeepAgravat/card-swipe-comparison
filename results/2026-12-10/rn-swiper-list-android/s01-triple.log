@@ -1,0 +1,13 @@
+Running on Pixel_10
+ > Flow s01-triple
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Assert that "Big deck" is visible... COMPLETED
+  Wait for animation to end within 3000 ms... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Tap on "Triple"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot s01-triple... COMPLETED
