@@ -1,0 +1,7 @@
+# Stress: open a 5,000-card deck. Recorded: "First card: N ms" (the runner saves the readout).
+appId: ${APP_ID}
+---
+- launchApp: { stopApp: true, clearState: true }
+- tapOn: "Big deck"
+- extendedWaitUntil: { visible: "First card: \\d+ ms", timeout: 60000 }
+- takeScreenshot: s02-big-deck

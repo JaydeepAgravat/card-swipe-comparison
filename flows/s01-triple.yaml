@@ -1,0 +1,7 @@
+# Stress: three Right presses 50 ms apart. Recorded, not pass/fail: the runner saves the readout after it.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- tapOn: "Triple"
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: s01-triple

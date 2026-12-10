@@ -1,0 +1,9 @@
+# Opens the Deck screen fresh. Used by every deck flow.
+appId: ${APP_ID}
+---
+- launchApp:
+    stopApp: true
+    clearState: true
+- tapOn: "Deck"
+- assertVisible: "Index: 0"
+- assertVisible: "Last: none"

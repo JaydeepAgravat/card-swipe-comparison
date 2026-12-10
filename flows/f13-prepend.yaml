@@ -1,0 +1,13 @@
+# Feature: adding a card in front of the list keeps the same card on top (p2 after two swipes).
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- tapOn: "Right"
+- extendedWaitUntil: { visible: "Index: 1", timeout: 3000 }
+- tapOn: "Right"
+- extendedWaitUntil: { visible: "Index: 2", timeout: 3000 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: "Prepend"
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: "Left"
+- extendedWaitUntil: { visible: "Last: left p2", timeout: 3000 }

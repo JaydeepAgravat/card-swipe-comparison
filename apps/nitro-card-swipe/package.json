@@ -1,0 +1,24 @@
+{
+  "name": "compare-nitro-card-swipe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "nitro-ui prepare",
+    "presync": "sh ../../scripts/sync-shared.sh",
+    "start": "sh ../../scripts/sync-shared.sh && nitro-ui start",
+    "ios": "sh ../../scripts/sync-shared.sh && nitro-ui ios",
+    "android": "sh ../../scripts/sync-shared.sh && nitro-ui android",
+    "typecheck": "sh ../../scripts/sync-shared.sh && tsc --noEmit"
+  },
+  "dependencies": {
+    "nitro-ui-card-swipe": "file:./vendor/nitro-ui-card-swipe-0.1.0.tgz",
+    "nitro-ui-cli": "0.4.0",
+    "nitro-ui-core": "0.4.0",
+    "nitro-ui-renderer": "0.4.0",
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

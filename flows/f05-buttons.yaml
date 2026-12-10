@@ -1,0 +1,13 @@
+# Feature: swipes from code in all four directions.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- tapOn: "Left"
+- extendedWaitUntil: { visible: "Last: left p0", timeout: 3000 }
+- tapOn: "Right"
+- extendedWaitUntil: { visible: "Last: right p1", timeout: 3000 }
+- tapOn: "Top"
+- extendedWaitUntil: { visible: "Last: top p2", timeout: 3000 }
+- tapOn: "Bottom"
+- extendedWaitUntil: { visible: "Last: bottom p3", timeout: 3000 }
+- assertVisible: "Index: 4"

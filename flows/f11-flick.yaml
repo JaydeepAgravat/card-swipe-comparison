@@ -1,0 +1,7 @@
+# Feature: a fast short flick (about 20% of the width in 60 ms, under every distance threshold) commits.
+# Android only: Maestro on iOS cannot make a flick this fast; iOS is checked by hand (METHODOLOGY 4).
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- swipe: { start: "45%, 40%", end: "65%, 40%", duration: 60 }
+- extendedWaitUntil: { visible: "Last: right p0", timeout: 3000 }

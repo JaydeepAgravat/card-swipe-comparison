@@ -1,0 +1,12 @@
+# Feature: a top drag past the threshold commits a top swipe.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- swipe:
+    start: "50%, 45%"
+    end: "50%, 5%"
+    duration: 500
+- extendedWaitUntil:
+    visible: "Last: top p0"
+    timeout: 3000
+- assertVisible: "Index: 1"

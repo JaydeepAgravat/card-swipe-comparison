@@ -1,0 +1,12 @@
+# Feature: a bottom drag past the threshold commits a bottom swipe.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- swipe:
+    start: "50%, 30%"
+    end: "50%, 75%"
+    duration: 500
+- extendedWaitUntil:
+    visible: "Last: bottom p0"
+    timeout: 3000
+- assertVisible: "Index: 1"

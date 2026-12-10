@@ -1,0 +1,12 @@
+# Feature: a left drag past the threshold commits a left swipe.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- swipe:
+    start: "65%, 40%"
+    end: "5%, 42%"
+    duration: 500
+- extendedWaitUntil:
+    visible: "Last: left p0"
+    timeout: 3000
+- assertVisible: "Index: 1"

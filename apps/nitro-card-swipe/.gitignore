@@ -1,0 +1,7 @@
+node_modules/
+src/shared/
+.nitro/
+android/build/
+android/app/build/
+android/.gradle/
+ios/build/

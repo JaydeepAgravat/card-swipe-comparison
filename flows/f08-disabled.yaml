@@ -1,0 +1,11 @@
+# Feature: with right swipes off, a right drag springs back and a left drag still works.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- tapOn: "No right"
+- swipe: { start: "35%, 40%", end: "95%, 42%", duration: 500 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- assertVisible: "Index: 0"
+- assertVisible: "Last: none"
+- swipe: { start: "65%, 40%", end: "5%, 42%", duration: 500 }
+- extendedWaitUntil: { visible: "Last: left p0", timeout: 3000 }

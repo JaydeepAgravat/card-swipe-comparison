@@ -1,0 +1,12 @@
+# Feature: undo brings the last card back and the index returns to 0.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- tapOn: "Right"
+- extendedWaitUntil: { visible: "Index: 1", timeout: 3000 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: "Undo"
+- extendedWaitUntil: { visible: "Index: 0", timeout: 3000 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: "Right"
+- extendedWaitUntil: { visible: "Last: right p0", timeout: 3000 }

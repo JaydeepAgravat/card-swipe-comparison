@@ -1,0 +1,12 @@
+# Feature: with horizontal swipes only, a vertical drag on the card scrolls the parent, and a horizontal one swipes.
+appId: ${APP_ID}
+---
+- launchApp: { stopApp: true, clearState: true }
+- tapOn: "Scroll"
+- assertVisible: "Top marker"
+- swipe: { start: "50%, 70%", end: "50%, 20%", duration: 400 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- assertNotVisible: "Top marker"
+- assertVisible: "Index: 0"
+- swipe: { start: "30%, 40%", end: "95%, 42%", duration: 400 }
+- extendedWaitUntil: { visible: "Last: right p0", timeout: 3000 }

@@ -1,0 +1,7 @@
+# Feature: tapping the card fires the tap callback once.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- tapOn: { point: "50%, 40%" }
+- extendedWaitUntil: { visible: ".*Tap: 1", timeout: 3000 }
+- assertVisible: "Index: 0"

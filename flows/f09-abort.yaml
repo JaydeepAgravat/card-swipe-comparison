@@ -1,0 +1,8 @@
+# Feature: a short slow drag springs back and the aborted callback fires once.
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- swipe: { start: "50%, 40%", end: "60%, 41%", duration: 800 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- assertVisible: "Index: 0"
+- assertVisible: "Swiped: 0  Aborted: 1 .*"
