@@ -90,3 +90,9 @@ Each feature row in the matrix is one Maestro flow in `flows/`, the same file fo
 
 - `f14-scroll` scrolled with a 400 ms fling, so how far the page moved depended on momentum, and the horizontal swipe that follows could miss the deck. It now scrolls with a slow 1.5 s drag.
 - The react-native-deck-swiper adapter's `keyExtractor` now tolerates `undefined`, because of a library bug found in a trial (see the audit). Without that, the bug failed the deck-finished row, which is about something else.
+
+### 3. 2026-12-10: the deck-finished row starts from a fresh 3-card deck
+
+**What changed.** `Finite 3` (swap the cards of a mounted 50-card deck for 3) is gone. Home gets a `Deck 3` button that opens the Deck screen with 3 cards from the start, and `f10-finished` uses it. `f07-jump` loses an `assertNotVisible` step that ran before the "Unsupported" note could render; the index check decides the row.
+
+**Why.** Swapping the cards mixes "the deck finished" with "the cards changed", which `f13-prepend` already tests. In the rn-swiper-list trial the deck-finished callback did not fire after the swap, and the run could not say which of the two was the cause. A fresh deck tests one thing.

@@ -58,6 +58,13 @@ What the code says, read from the npm tarball's `src/` (on unpkg: [Swiper.tsx][s
 - **Flip card:** `FlippedContent` and `flipCard()`, around x or y ([card] 180–185, 396–428). Not in the other two libraries.
 - Per-direction spring configs for fly-outs and returns ([sw] 61–66).
 
+## Seen in trial runs (iOS simulator, not yet recorded results)
+
+- **5,000 items:** the first card appeared after about 39.5 s (one trial, simulator, release build). Consistent with every item being mounted. To be measured on the phones.
+- **Prepending an item** moved the top card: after two swipes and a prepend, the next swipe took `p1`, not `p2` (3 of 3 trials). Matches the source: `activeIndex` is not adjusted when `data` changes.
+- **Vertical drag inside a scroll view** did not scroll the parent, with top and bottom swipes disabled (3 of 3 trials). Matches the source: there is no axis option.
+- **Three quick button presses** swiped three cards, `Index: 3` (one trial). The possible double step from the source reading did not show here.
+
 ## Not present
 
 No accessibility props or actions. Animations set `reduceMotion: ReduceMotion.Never` ([card] 98 and others), so they run even when the system's reduce motion setting is on. No right-to-left handling. TypeScript types are bundled; they import a type from a Reanimated internal path ([types] 4).

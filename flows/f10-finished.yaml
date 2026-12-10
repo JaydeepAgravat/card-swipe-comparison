@@ -1,8 +1,9 @@
-# Feature: a 3-card deck fires the deck-finished callback once after the third swipe.
+# Feature: a fresh 3-card deck fires the deck-finished callback once after the third swipe.
 appId: ${APP_ID}
 ---
-- runFlow: _deck.yaml
-- tapOn: "Finite 3"
+- launchApp: { stopApp: true, clearState: true }
+- tapOn: "Deck 3"
+- assertVisible: "Index: 0"
 - tapOn: "Right"
 - extendedWaitUntil: { visible: "Last: right p0", timeout: 3000 }
 - tapOn: "Right"

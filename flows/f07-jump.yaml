@@ -8,7 +8,6 @@ appId: ${APP_ID}
 - extendedWaitUntil: { visible: "Index: 2", timeout: 3000 }
 - waitForAnimationToEnd: { timeout: 2000 }
 - tapOn: "Jump 0"
-- assertNotVisible: "Unsupported: jump"
 - extendedWaitUntil: { visible: "Index: 0", timeout: 3000 }
 - tapOn: "Left"
 - extendedWaitUntil: { visible: "Last: left p0", timeout: 3000 }

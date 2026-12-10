@@ -8,7 +8,7 @@ import type { CardData, DeckEvent, DeckHandle, Direction, Weight } from './types
 // The screens from shared/SPEC.md, the same in both React Native apps. Only ../adapter differs.
 
 export default function App() {
-  const [screen, setScreen] = useState<'home' | 'deck' | 'scroll' | 'big'>('home')
+  const [screen, setScreen] = useState<'home' | 'deck' | 'deck3' | 'scroll' | 'big'>('home')
   return (
     <Root>
       <SafeAreaView style={styles.safe}>
@@ -16,11 +16,13 @@ export default function App() {
           <View style={styles.home}>
             <Text style={styles.title}>{ADAPTER.name}</Text>
             <Button label="Deck" onPress={() => setScreen('deck')} />
+            <Button label="Deck 3" onPress={() => setScreen('deck3')} />
             <Button label="Scroll" onPress={() => setScreen('scroll')} />
             <Button label="Big deck" onPress={() => setScreen('big')} />
           </View>
         ) : null}
-        {screen === 'deck' ? <DeckScreen onHome={() => setScreen('home')} /> : null}
+        {screen === 'deck' ? <DeckScreen initial={CARDS} onHome={() => setScreen('home')} /> : null}
+        {screen === 'deck3' ? <DeckScreen initial={THREE} onHome={() => setScreen('home')} /> : null}
         {screen === 'scroll' ? <ScrollScreen /> : null}
         {screen === 'big' ? <BigDeckScreen /> : null}
       </SafeAreaView>
@@ -83,15 +85,17 @@ function Readout({ counts, note }: { counts: Counts; note: string | null }) {
 
 const WEIGHTS: Weight[] = ['photo', 'plain', 'heavy']
 
-function DeckScreen({ onHome }: { onHome: () => void }) {
+const THREE = CARDS.slice(0, 3)
+
+function DeckScreen({ initial, onHome }: { initial: CardData[]; onHome: () => void }) {
   const { width, height } = useWindowDimensions()
   const deck = useRef<DeckHandle>(null)
-  const [cards, setCards] = useState<CardData[]>(CARDS)
+  const [cards, setCards] = useState<CardData[]>(initial)
   const [weight, setWeight] = useState<Weight>('photo')
   const [noRight, setNoRight] = useState(false)
   const [note, setNote] = useState<string | null>(null)
   const added = useRef(0)
-  const { counts, onEvent, reset } = useCounts()
+  const { counts, onEvent } = useCounts()
 
   const unsupported = (name: string, result: void | 'unsupported') => {
     if (result !== 'unsupported') return
@@ -149,13 +153,6 @@ function DeckScreen({ onHome }: { onHome: () => void }) {
           }
         />
         <Button label={noRight ? 'Right on' : 'No right'} onPress={() => setNoRight((v) => !v)} />
-        <Button
-          label="Finite 3"
-          onPress={() => {
-            setCards(CARDS.slice(0, 3))
-            reset()
-          }}
-        />
         <Button label="Home" onPress={onHome} />
         <Button label="Weight" onPress={() => setWeight((w) => WEIGHTS[(WEIGHTS.indexOf(w) + 1) % WEIGHTS.length]!)} />
       </View>

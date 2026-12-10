@@ -18,7 +18,7 @@ const LABELS = {
 }
 
 export function App() {
-  const [screen, setScreen] = useState<'home' | 'deck' | 'scroll' | 'big'>('home')
+  const [screen, setScreen] = useState<'home' | 'deck' | 'deck3' | 'scroll' | 'big'>('home')
   const insets = useSafeAreaInsets()
   return (
     <View layout={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom }} style={{ background: 0xf1f3f5ff }}>
@@ -26,11 +26,13 @@ export function App() {
         <View layout={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 }}>
           <Text fontSize={20} fontWeight="semibold" layout={{ marginBottom: 12 }}>{NAME}</Text>
           <Button label="Deck" onTap={() => setScreen('deck')} />
+            <Button label="Deck 3" onTap={() => setScreen('deck3')} />
           <Button label="Scroll" onTap={() => setScreen('scroll')} />
           <Button label="Big deck" onTap={() => setScreen('big')} />
         </View>
       ) : null}
-      {screen === 'deck' ? <DeckScreen onHome={() => setScreen('home')} /> : null}
+      {screen === 'deck' ? <DeckScreen initial={CARDS} onHome={() => setScreen('home')} /> : null}
+        {screen === 'deck3' ? <DeckScreen initial={THREE} onHome={() => setScreen('home')} /> : null}
       {screen === 'scroll' ? <ScrollScreen /> : null}
       {screen === 'big' ? <BigDeckScreen /> : null}
     </View>
@@ -78,13 +80,15 @@ function Readout({ counts, note }: { counts: Counts; note: string | null }) {
 
 const WEIGHTS: Weight[] = ['photo', 'plain', 'heavy']
 
-function DeckScreen({ onHome }: { onHome: () => void }) {
+const THREE = CARDS.slice(0, 3)
+
+function DeckScreen({ initial, onHome }: { initial: CardData[]; onHome: () => void }) {
   const deck = useRef<CardSwipeRef>(null)
-  const [cards, setCards] = useState<CardData[]>(CARDS)
+  const [cards, setCards] = useState<CardData[]>(initial)
   const [weight, setWeight] = useState<Weight>('photo')
   const [noRight, setNoRight] = useState(false)
   const added = useRef(0)
-  const { counts, handlers, reset } = useCounts()
+  const { counts, handlers } = useCounts()
   const renderCard = useCallback((card: CardData) => <Card card={card} weight={weight} />, [weight])
 
   const swipe = (d: Direction) => {
@@ -142,13 +146,6 @@ function DeckScreen({ onHome }: { onHome: () => void }) {
           }
         />
         <Button label={noRight ? 'Right on' : 'No right'} onTap={() => setNoRight((v) => !v)} />
-        <Button
-          label="Finite 3"
-          onTap={() => {
-            setCards(CARDS.slice(0, 3))
-            reset()
-          }}
-        />
         <Button label="Home" onTap={onHome} />
         <Button label="Weight" onTap={() => setWeight((w) => WEIGHTS[(WEIGHTS.indexOf(w) + 1) % WEIGHTS.length]!)} />
       </View>

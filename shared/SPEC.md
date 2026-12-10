@@ -20,7 +20,7 @@ Width: screen minus 16 pt each side. Height: 70% of the screen. Stack of 3 visib
 
 ## Home screen
 
-Buttons: `Deck`, `Scroll`, `Big deck`.
+Buttons: `Deck` (50 cards), `Deck 3` (a fresh 3-card deck, for the deck-finished row), `Scroll`, `Big deck`.
 
 ## Deck screen
 
@@ -35,7 +35,6 @@ Buttons (the deck's ref API, or the closest the library has):
 | `Prepend` | puts a new card `new{n}` in front of the cards |
 | `Block` | runs a 200 ms busy loop on the JavaScript thread after 100 ms |
 | `No right` / `Right on` | turns right swipes off and on |
-| `Finite 3` | replaces the cards with the first 3 (no remount) and resets the readouts |
 | `Home` | back to the Home screen (the deck unmounts) |
 | `Weight` | cycles photo, plain, heavy |
 
