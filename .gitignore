@@ -4,3 +4,4 @@ node_modules/
 
 # Maestro debug output: kept locally, too large for git. Reports (.md) and logs (.log) are committed.
 results/*/*/*/
+builds/

@@ -1,0 +1,4 @@
+# Dismisses an "Open in ...?" system prompt left by `expo run:ios`, if there is one. Run before each app's flows.
+appId: ${APP_ID}
+---
+- tapOn: { text: "Cancel", optional: true }

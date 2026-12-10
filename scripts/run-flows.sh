@@ -23,6 +23,7 @@ echo "# $app on $platform ($(date '+%Y-%m-%d %H:%M'))" > "$report"
 echo "" >> "$report"
 echo "| Flow | Runs | Result |" >> "$report"
 echo "|---|---|---|" >> "$report"
+[ "$platform" = ios ] && maestro $dev test -e APP_ID=$id "$root/flows/_dismiss-ios-prompt.yaml" > /dev/null 2>&1
 for f in "$root"/flows/f*.yaml; do
   name=$(basename "$f" .yaml)
   if [ "$platform" = ios ] && [ "$name" = f11-flick ]; then echo "| $name | 0 | by hand on iOS |" >> "$report"; continue; fi

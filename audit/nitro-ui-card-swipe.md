@@ -42,6 +42,10 @@ Our own package, read with the same questions as the other two. Files are `packa
 
 - `stackSize`, `stackScale`, `stackSeparation`, `maxRotation`, `swipeAnimationDuration`, one `resetSpring`. Labels: any view per direction, opacity in 20 steps.
 
+## Seen in trial runs (not yet recorded results)
+
+- **To investigate:** on the Android emulator, a tap on the Home screen's `Deck` button right after a cold launch was sometimes lost (2 of 3 trial runs of one flow): Maestro reported the tap, the screen did not change. Flows now wait for the launch to settle before the first tap, in all three apps. Whether NitroUI drops early taps, and whether it happens on a phone, is still open.
+
 ## Not present
 
 No flip card. No per-direction spring configs. No web. No accessibility props or actions. No reduced-motion handling. No right-to-left handling (left and right are physical directions). Not yet run on a physical phone. 0 users.
