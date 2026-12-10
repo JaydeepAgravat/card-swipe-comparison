@@ -1,0 +1,77 @@
+# Method
+
+Committed and tagged `method-v1` before any device measurement for this comparison. Changes after that tag go in the "Amendments" section at the end, with the date and the reason, and are made before the runs they affect. Rows are never removed because of a result.
+
+## 1. Libraries
+
+| Library | Version | App | Framework |
+|---|---|---|---|
+| react-native-deck-swiper | 2.0.19 | `apps/rn-deck-swiper` | Expo, current SDK at app creation, New Architecture on (the default) |
+| rn-swiper-list | 3.0.0, with the gesture-handler, Reanimated and worklets versions that SDK ships | `apps/rn-swiper-list` | same Expo SDK |
+| nitro-ui-card-swipe | 0.1.0 (packed tarball until published) | `apps/nitro-card-swipe` | NitroUI 0.4.0 |
+
+Exact versions of everything are in each app's lockfile. All dependencies are pinned exactly.
+
+## 2. Devices
+
+Chosen by rule, not by result:
+
+- **One Android phone and one iPhone**, physical, the ones the author owns. Model, OS version, RAM and chip are read from the phone with `adb shell getprop` and `xcrun devicectl` and committed to `DEVICES.md` **before the first measured run**.
+- If the Android phone is a flagship, the results say so. A cheaper phone is where differences show; the page names that as a limit rather than generalizing.
+- Simulators and emulators are used for feature and stress checks (sections 4 and 5), never for section 6 (performance), and every result says which it came from.
+
+## 3. Same conditions for all three apps
+
+- Release builds, installed fresh, launched once and closed before measuring.
+- The same card design in all three: a full-bleed photo, a name, a subtitle, two tags. The same four images (`shared/images`), decoded at view size. A "plain" variant (solid color, two texts) and a "heavy" variant (10 rows of nested views and a shadow).
+- 50 cards. Deck fills the screen width minus 16 pt each side, 70% of the height.
+- **Default settings of each library**, except what is needed for the same behavior: stack of 3 visible cards, overlay labels LIKE and NOPE, the deck's own callbacks logged to a counter (no `console.log`). Each library's settings are in `apps/*/src/config.ts`. If a maintainer or user shows a better setup for a library, it is added as a second configuration and both are reported.
+- Phone settings, the same for every run: battery above 50% and not charging, Low Power Mode / Battery Saver off, airplane mode on, brightness 50%, Android animator scale 1×, no other apps running, phone at room temperature (5 minutes idle between apps).
+
+## 4. Feature checks
+
+Each feature row in the matrix is one Maestro flow in `flows/`, the same file for all three apps (the apps use the same screen names and test IDs).
+
+- **Yes:** the flow passes 3 times in a row on both platforms.
+- **Partial:** it passes with a documented difference, or on one platform only.
+- **No:** the library has no way to do it (source reference), or the flow fails 3 times. A failure is recorded with its recording and the step that failed.
+- A gesture Maestro cannot produce on a platform (for example a flick on iOS) is checked by hand with the simulator's input tool, and the result says "checked by hand".
+
+## 5. Stress checks
+
+| Check | How | Result recorded |
+|---|---|---|
+| Three quick button presses | Three taps 50 ms apart, then wait 2 s | Cards swiped, callbacks fired, any card lost or counted twice |
+| Drag during a fly-out | Swipe, then start a drag 100 ms later | Did the second card move with the finger |
+| `cards` change during a fly-out | Prepend a card 100 ms after a swipe | Top card after it settles, callbacks |
+| 5,000 cards | Open a 5,000-card deck | Time to first card, native views mounted (view hierarchy dump) |
+| JavaScript blocked | A busy loop of 200 ms on the JavaScript thread, started during a drag and again during a fly-out | Did the card keep moving (screen recording at 60 fps, frame by frame) |
+| 500 swipes | Scripted swipes, release build | Memory at 0, 100 and 500 (`dumpsys meminfo` total PSS; iOS `vmmap` physical footprint) |
+| Android animator scale | Scale 0 and 5×, 20 swipes each | Any stuck, lost or doubled card |
+
+## 6. Performance (physical phones only)
+
+- **Scripted input:** 20 drags (400 pt over 600 ms, then release past the threshold) and 20 flicks (120 pt over 80 ms), the same coordinates for every app. Android: `adb shell input swipe` driven by `scripts/`. iOS: a Maestro flow (iOS has no shell input).
+- **Measured outside all three frameworks:**
+  - Android: `dumpsys gfxinfo <package> framestats` and a Perfetto trace. Reported: frame time p50, p90, p99 and the share of frames over 16.7 ms.
+  - iOS: Instruments, Animation Hitches template. Reported: hitch time ratio and hitch count.
+  - CPU: Perfetto (Android), Instruments Time Profiler (iOS), averaged over the drags.
+  - Time to first card: from process start to the first frame with the card drawn, from the screen recording.
+- **5 runs per app per phone,** each from a fresh launch, in rotating order (A B C, B C A, C A B, ...). Reported: median and min to max. All raw files in `results/<date>/<device>/`.
+- Each card weight (plain, photo, heavy) is a separate set of runs.
+
+## 7. How results are read
+
+- **"Better" in a performance cell** only when the ranges of the two apps (min to max over 5 runs) do not overlap. Otherwise the cell says "no clear difference".
+- A cell never combines platforms. A result on one phone is reported as that phone's result.
+- Frame numbers between React Native apps and the NitroUI app compare the whole stack (framework, renderer and library). Every such cell says so.
+- No overall score, no ranking, no "winner".
+- Where the author's library is worse, the matrix says so in the same words it would use for the others.
+
+## 8. What is published
+
+`MATRIX.md` (generated from the results), every flow and script, the raw result files, this method with its amendments, and `CORRECTIONS.md`. Every cell links to the flow run, recording or file behind it.
+
+## Amendments
+
+None yet.

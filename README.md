@@ -12,12 +12,13 @@ A reproducible comparison of three card swipe libraries:
 
 ## Status
 
-Phase 1 of 7: source audit. Nothing has been measured on a device for this comparison yet.
+Phase 2 of 7: the method is written and tagged (`method-v1`). Nothing has been measured on a device for this comparison yet.
 
 | | |
 |---|---|
 | [SOURCES.md](SOURCES.md) | Exact versions, checksums, where the code was read |
 | [audit/](audit) | What each library's code does, with line references |
+| [METHODOLOGY.md](METHODOLOGY.md) | How everything is tested and read, fixed before measuring |
 | [MATRIX-DRAFT.md](MATRIX-DRAFT.md) | First matrix, from the source only. Not final |
 | `scripts/fetch-sources.sh` | Download the same versions and check them yourself |
 
