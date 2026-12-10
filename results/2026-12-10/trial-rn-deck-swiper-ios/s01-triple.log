@@ -1,0 +1,11 @@
+Running on iPhone 17 Pro - iOS 26.5 - 925F910C-98A6-404E-848C-EB9E9EACB16C
+ > Flow s01-triple
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... COMPLETED
+  Assert that "Last: none" is visible... COMPLETED
+Run _deck.yaml... COMPLETED
+Tap on "Triple"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot s01-triple... COMPLETED

@@ -20,7 +20,7 @@ export default function App() {
             <Button label="Big deck" onPress={() => setScreen('big')} />
           </View>
         ) : null}
-        {screen === 'deck' ? <DeckScreen /> : null}
+        {screen === 'deck' ? <DeckScreen onHome={() => setScreen('home')} /> : null}
         {screen === 'scroll' ? <ScrollScreen /> : null}
         {screen === 'big' ? <BigDeckScreen /> : null}
       </SafeAreaView>
@@ -83,13 +83,12 @@ function Readout({ counts, note }: { counts: Counts; note: string | null }) {
 
 const WEIGHTS: Weight[] = ['photo', 'plain', 'heavy']
 
-function DeckScreen() {
+function DeckScreen({ onHome }: { onHome: () => void }) {
   const { width, height } = useWindowDimensions()
   const deck = useRef<DeckHandle>(null)
   const [cards, setCards] = useState<CardData[]>(CARDS)
   const [weight, setWeight] = useState<Weight>('photo')
   const [noRight, setNoRight] = useState(false)
-  const [generation, setGeneration] = useState(0)
   const [note, setNote] = useState<string | null>(null)
   const added = useRef(0)
   const { counts, onEvent, reset } = useCounts()
@@ -108,7 +107,6 @@ function DeckScreen() {
     <View style={styles.screen}>
       <View style={{ width: deckWidth, height: deckHeight, marginHorizontal: 16 }}>
         <Deck
-          key={generation}
           ref={deck}
           cards={cards}
           weight={weight}
@@ -156,9 +154,9 @@ function DeckScreen() {
           onPress={() => {
             setCards(CARDS.slice(0, 3))
             reset()
-            setGeneration((g) => g + 1)
           }}
         />
+        <Button label="Home" onPress={onHome} />
         <Button label="Weight" onPress={() => setWeight((w) => WEIGHTS[(WEIGHTS.indexOf(w) + 1) % WEIGHTS.length]!)} />
       </View>
       <Readout counts={counts} note={note} />

@@ -35,7 +35,8 @@ Buttons (the deck's ref API, or the closest the library has):
 | `Prepend` | puts a new card `new{n}` in front of the cards |
 | `Block` | runs a 200 ms busy loop on the JavaScript thread after 100 ms |
 | `No right` / `Right on` | turns right swipes off and on |
-| `Finite 3` | restarts with a 3-card deck |
+| `Finite 3` | replaces the cards with the first 3 (no remount) and resets the readouts |
+| `Home` | back to the Home screen (the deck unmounts) |
 | `Weight` | cycles photo, plain, heavy |
 
 Readouts, from the library's own callbacks only:

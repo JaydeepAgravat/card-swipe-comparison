@@ -12,7 +12,7 @@ A reproducible comparison of three card swipe libraries:
 
 ## Status
 
-Phase 2 of 7: the method is written and tagged (`method-v1`). Nothing has been measured on a device for this comparison yet.
+Phase 3 of 7: the three example apps and the shared flows are written; first runs on the iOS simulator and Android emulator are in progress. Nothing has been measured on a physical phone yet.
 
 | | |
 |---|---|
@@ -21,5 +21,5 @@ Phase 2 of 7: the method is written and tagged (`method-v1`). Nothing has been m
 | [METHODOLOGY.md](METHODOLOGY.md) | How everything is tested and read, fixed before measuring |
 | [MATRIX-DRAFT.md](MATRIX-DRAFT.md) | First matrix, from the source only. Not final |
 | `scripts/fetch-sources.sh` | Download the same versions and check them yourself |
-
-Next: three example apps (two Expo, one NitroUI) with the same cards and the same Maestro flows.
+| [apps/](apps) | The three apps: same screens (`shared/SPEC.md`), only the library differs |
+| [flows/](flows) | The Maestro flows, one file per matrix row, the same for all three apps |

@@ -31,6 +31,7 @@ What the code says. Anything marked **To test** is a reading of the code that st
 ## Callbacks
 
 - `onSwiped(index, card)` and then the direction callback, **after** the fly-out ([L425–438][L425], [L556–563][L556]). `onSwiped` gets no direction.
+- The bundled typings (`index.d.ts`) declare `onSwiped(cardIndex)` and the direction callbacks with the index only; the code also passes the card. TypeScript users must look the card up themselves or cast.
 - `onSwipedAll` when a finite deck runs out; cards added in it are picked up ([L512–524][L512]).
 - `onSwipedAborted` when a drag springs back ([L359][L359]). `dragStart` / `dragEnd` ([L208][L208], [L246][L246]). No index-change callback.
 
@@ -47,6 +48,14 @@ What the code says. Anything marked **To test** is a reading of the code that st
 - Overlay labels: a `{ title, style }` object or an `element` per direction ([L822–862][L822]). They fade in only if `animateOverlayLabelsOpacity` is on ([L616–618][L616]).
 - Optional card opacity fade (`animateCardOpacity`, [L622–625][L622]). `children` rendered behind or on top of the deck ([L736–752][L736]).
 
+## Found while building the comparison app (React Native 0.88.2, Expo SDK 58)
+
+- **Unmounting the deck crashes the app.** `componentWillUnmount` calls `InteractionManager.runAfterInteractions` ([L89–91][L89]). React Native 0.88 removed `InteractionManager`; in a release build the call throws `TypeError: Cannot read property 'runAfterInteractions' of undefined` and the app quits (simulator log, `results/`). Leaving the screen that holds the deck is enough. Earlier React Native versions were not tested here. No issue about it was open on GitHub on 2026-12-10.
+- **`swipeBack()` also calls `onSwiped`**, with the index of the card that was on top before the undo, then the `swipeBack` callback (`decrementCardIndex` calls `onSwipedCallbacks`, [L529–539][L529]). Code that counts swipes in `onSwiped` counts an undo as a swipe.
+
+- **Making `cards` shorter can throw.** With `swipeBackCard` on, the previous card's index is kept in state ([L18–22][L18]) and not recomputed when `cards` changes. Going from 50 cards to 3 at index 0 leaves it at 49, so `renderSwipeBackCard` calls `renderCard(undefined)` and `keyExtractor(undefined)` ([L808–820][L808]). A `keyExtractor` written to the typings (`card => card.id`) throws and the app quits. The comparison app's `keyExtractor` tolerates `undefined` so this bug does not decide other rows.
+- **To test:** in a vertical scroll view with `verticalSwipe={false}`, a vertical drag on the card scrolled the parent and also fired `onSwipedAborted` and `onTapCard` once each (seen once, iOS simulator).
+
 ## Not present
 
 No accessibility props or actions. No reduced-motion handling. No right-to-left handling. TypeScript types are bundled (`index.d.ts`).
@@ -56,6 +65,8 @@ No accessibility props or actions. No reduced-motion handling. No right-to-left 
 [L18]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L18-L23
 [L67]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L67-L81
 [L70]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L70
+[L89]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L89-L91
+[L529]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L529-L539
 [L94]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L94-L112
 [L122]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L122
 [L125]: https://github.com/webraptor/react-native-deck-swiper/blob/ecfc88b423130cba393f2439471f545155efbfb9/Swiper.js#L125-L133

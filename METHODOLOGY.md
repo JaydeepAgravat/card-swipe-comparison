@@ -74,4 +74,19 @@ Each feature row in the matrix is one Maestro flow in `flows/`, the same file fo
 
 ## Amendments
 
-None yet.
+### 1. 2026-12-10, before any recorded run: a "leave the deck screen" row, and "Finite 3" without a remount
+
+**What changed.** A new feature row and flow, `f15-leave-screen` (open the deck, go back to Home, come back). The Deck screen gets a `Home` button. `Finite 3` now swaps the cards for the first three instead of remounting the deck with a new `key`.
+
+**Why.** On the first trial run on the iOS simulator, react-native-deck-swiper 2.0.19 crashed the app as soon as the deck unmounted: its `componentWillUnmount` calls `InteractionManager.runAfterInteractions`, and React Native 0.88 (the version Expo SDK 58 ships) removed `InteractionManager`. With the old `Finite 3`, that crash hid the result of the deck-finished check. Unmounting is now tested in its own row, and every other row avoids it, so one failure is not counted twice.
+
+**Effect on earlier results.** None recorded: the trial run is kept in `results/2026-12-10/` as a trial and is not used in the matrix.
+
+### 2. 2026-12-10: trial runs, and two harness fixes
+
+**Trial runs.** Runs made while the apps are still being fixed are trials, kept in `results/` under `trial-*`, and not used in the matrix. Once the three apps pass their own sanity checks, they are frozen with the tag `apps-v1`; only runs of that tag count.
+
+**Harness fixes found by trial runs** (each a bug in the comparison's code, not in a library):
+
+- `f14-scroll` scrolled with a 400 ms fling, so how far the page moved depended on momentum, and the horizontal swipe that follows could miss the deck. It now scrolls with a slow 1.5 s drag.
+- The react-native-deck-swiper adapter's `keyExtractor` now tolerates `undefined`, because of a library bug found in a trial (see the audit). Without that, the bug failed the deck-finished row, which is about something else.

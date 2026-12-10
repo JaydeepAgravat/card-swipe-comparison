@@ -25,7 +25,7 @@ for f in "$root"/flows/f*.yaml; do
   if [ "$platform" = ios ] && [ "$name" = f11-flick ]; then echo "| $name | 0 | by hand on iOS |" >> "$report"; continue; fi
   runs=""; result=Yes
   for n in 1 2 3; do
-    if maestro $dev test -e APP_ID=$id --debug-output "$out/$name-$n" "$f" > "$out/$name-$n.log" 2>&1; then runs="${runs}P"; else runs="${runs}F"; result=No; fi
+    if maestro $dev test -e APP_ID=$id --debug-output "$out/$name-$n" "$f" > "$out/$name-$n.log" 2>&1; then runs="${runs}P"; rm -rf "$out/$name-$n"; else runs="${runs}F"; result=No; fi
   done
   echo "| $name | $runs | $result |" >> "$report"
 done

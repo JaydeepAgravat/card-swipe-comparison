@@ -17,6 +17,7 @@ What the code says, read from the npm tarball's `src/` (on unpkg: [Swiper.tsx][s
 ## Rendering
 
 - **Every item in `data` is mounted.** `data.slice(initialIndex).map(...)` renders one `SwiperCard` per remaining item ([sw] 144–222), each with a `GestureDetector` and several animated styles. `prerenderItems` only sets far cards' opacity to 0 ([card] 366–374); they stay mounted. A ref is created per item ([hook] 31–38). **To test:** views mounted and time to first card for 5,000 items.
+- `prerenderItems` defaults to `data.length - 1` ([sw] 28): with default settings every card is visible in the stack, not only the top few. The comparison app sets it to 3 to match the others.
 - Cards behind scale down 0.07 each ([card] 375). That value is fixed: no prop for scale or vertical offset.
 - Scale and rotation are on the same view ([card] 383–392).
 
