@@ -22,4 +22,4 @@ Phase 2 of 7: the method is written and tagged (`method-v1`). Nothing has been m
 | [MATRIX-DRAFT.md](MATRIX-DRAFT.md) | First matrix, from the source only. Not final |
 | `scripts/fetch-sources.sh` | Download the same versions and check them yourself |
 
-Next: the method (rows, metrics, devices, runs) is written down and tagged before any measurement. Then three example apps (two Expo, one NitroUI) with the same cards and the same Maestro flows.
+Next: three example apps (two Expo, one NitroUI) with the same cards and the same Maestro flows.
