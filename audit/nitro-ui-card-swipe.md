@@ -44,7 +44,7 @@ Our own package, read with the same questions as the other two. Files are `packa
 
 ## Seen in trial runs (not yet recorded results)
 
-- **To investigate:** on the Android emulator, a tap on the Home screen's `Deck` button right after a cold launch was sometimes lost (2 of 3 trial runs of one flow): Maestro reported the tap, the screen did not change. Flows now wait for the launch to settle before the first tap, in all three apps. Whether NitroUI drops early taps, and whether it happens on a phone, is still open.
+- **Lost taps on Android, not reproduced.** In two trial runs the Home screen's `Deck` button ignored Maestro's tap. Both runs started right after earlier Maestro runs had been killed mid-flow. With a fresh Maestro session the same flow passed 3 of 3, and 6 of 6 direct `adb shell input tap` taps after `pm clear` worked. Recorded as a harness error; the recorded runs will show whether it comes back.
 
 ## Not present
 

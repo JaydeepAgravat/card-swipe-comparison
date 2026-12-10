@@ -1,0 +1,22 @@
+Running on Pixel_10
+ > Flow f05-buttons
+Run _deck.yaml...
+  Launch app "${APP_ID}" with clear state... COMPLETED
+  Assert that "Big deck" is visible... COMPLETED
+  Wait for animation to end within 3000 ms... COMPLETED
+  Tap on "Deck"... COMPLETED
+  Assert that "Index: 0" is visible... FAILED
+Run _deck.yaml... FAILED
+
+Assertion is false: "Index: 0" is visible
+
+Assertion '"Index: 0" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+<repo>/results/2026-12-10/nitro-card-swipe-android/f05-buttons-2/.maestro/tests/2026-12-10_125936
