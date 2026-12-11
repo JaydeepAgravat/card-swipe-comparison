@@ -105,7 +105,7 @@ Each feature row in the matrix is one Maestro flow in `flows/`, the same file fo
 
 ### 5. 2026-12-10: `apps-v1` tagged after the first recorded run, not before
 
-Amendment 2 says the apps are tagged `apps-v1` before the runs that count. The tag was placed after the 2026-12-10 serial run instead. The run still counts, for this reason: the builds it used were made from app source at commit f3774ed, and `apps/`, `shared/` and `vendor/` have not changed since (`git log -- apps shared vendor`). `apps-v1` points at a commit whose app source is identical. The build hashes are in `results/2026-12-10/BUILDS.md`. Later runs must use builds with those hashes, or a new tag with its own amendment.
+Amendment 2 says the apps are tagged `apps-v1` before the runs that count. The tag was placed after the 2026-12-10 serial run instead. The run still counts, for this reason: the builds it used were made from app source at commit e68bd65, and `apps/`, `shared/` and `vendor/` have not changed since (`git log -- apps shared vendor`). `apps-v1` points at a commit whose app source is identical. The build hashes are in `results/2026-12-10/BUILDS.md`. Later runs must use builds with those hashes, or a new tag with its own amendment.
 
 
 ### 6. 2026-12-11: no physical phones in this edition
@@ -129,3 +129,7 @@ None of flows f01 to f15 makes more than one drag swipe on the same deck. The An
 - **Cards mounted for 5,000 items** is read from the source only. Section 5 says to count them from a view-hierarchy dump, but the dumps (Maestro, uiautomator) list only visible views: every app showed 3 cards, including one that mounts all 5,000 with opacity 0. So the dumps cannot answer the question.
 - **Evidence per cell.** Section 8 says every cell links to its evidence. Instead, each cell names it: a flow number (file in `flows/`, marks in `results/`), "source" (the library's file in `audit/`), or the section's results folder. A link per cell would repeat the same few links hundreds of times.
 - **f11 on iOS** is "not checked" (amendment 6). The iOS result files of 2026-12-10 still say "by hand on iOS" from before that amendment; a note in each file says so.
+
+### 9. 2026-12-11: history rewritten before publishing, to remove local paths
+
+The Maestro logs held the author's local file paths (home folder and project folders). Before the repository was first published, every commit was rewritten to replace them with `<repo>`, `<DerivedData>`, `<android-sdk>` or `~`. Nothing else changed. `method-v1` kept its hash (no paths before it). Every later commit got a new hash; the app-source commit cited in amendment 5 and `BUILDS.md` is now `e68bd65` (was `f3774ed`). `scripts/run-flows.sh` now writes logs without these paths.

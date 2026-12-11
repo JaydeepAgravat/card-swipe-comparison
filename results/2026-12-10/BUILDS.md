@@ -1,6 +1,6 @@
 # Builds used for the 2026-12-10 recorded runs
 
-Release builds, copied here at 2026-12-10 12:51 IST from app source at commit f3774ed (no changes to `apps/`, `shared/` or `vendor/` since). SHA-256 of the APK, or of the sorted list of file hashes inside the `.app`.
+Release builds, copied here at 2026-12-10 12:51 IST from app source at commit e68bd65 (no changes to `apps/`, `shared/` or `vendor/` since). SHA-256 of the APK, or of the sorted list of file hashes inside the `.app`.
 
 | Build | SHA-256 |
 |---|---|
