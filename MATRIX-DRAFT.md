@@ -112,7 +112,7 @@ Stress readouts from the same run:
 | | react-native-deck-swiper | rn-swiper-list | nitro-ui-card-swipe |
 |---|---|---|---|
 | Three `swipe right` calls 50 ms apart | 3 swiped (both) | 3 swiped (both) | **2 swiped (both)**: the 3rd returns `false`, max 2 cards in flight (documented) |
-| 5,000 items, first card (ms; simulator/emulator, indicative only) | iOS 16, Android 49 | iOS 13,198, Android 49 | iOS 27, Android 45 |
+| 5,000 items, first card (ms; simulator/emulator, indicative only) | iOS 16, Android 49 | iOS 13,198, Android: **crashed** (out of memory; the 49 ms first recorded here was the wrong app, see audit) | iOS 27, Android 45 |
 
 ## D. Performance
 

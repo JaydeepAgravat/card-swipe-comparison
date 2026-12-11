@@ -1,0 +1,13 @@
+# Feature: three right drags in a row swipe three cards (added by amendment 7).
+appId: ${APP_ID}
+---
+- runFlow: _deck.yaml
+- swipe: { start: "35%, 40%", end: "95%, 42%", duration: 500 }
+- extendedWaitUntil: { visible: "Last: right p0", timeout: 3000 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- swipe: { start: "35%, 40%", end: "95%, 42%", duration: 500 }
+- extendedWaitUntil: { visible: "Last: right p1", timeout: 3000 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- swipe: { start: "35%, 40%", end: "95%, 42%", duration: 500 }
+- extendedWaitUntil: { visible: "Last: right p2", timeout: 3000 }
+- assertVisible: "Index: 3"

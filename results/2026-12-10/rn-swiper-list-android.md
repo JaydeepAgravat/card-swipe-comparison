@@ -20,3 +20,5 @@
 
 - s01-triple: Index: 3;Last: right p2;Swiped: 3  Aborted: n/a  All: 0  Tap: 0;
 - s02-big-deck: First card: 49 ms;
+
+**Note added 2026-12-11:** the s02-big-deck line above is not this app. rn-swiper-list crashed (OutOfMemoryError) on the 5,000-card deck, and the runner read the screen of the app behind it (react-native-deck-swiper, its last test). See `audit/rn-swiper-list.md` and `results/2026-12-11/stress-android.md`.

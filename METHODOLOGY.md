@@ -107,3 +107,19 @@ Each feature row in the matrix is one Maestro flow in `flows/`, the same file fo
 
 Amendment 2 says the apps are tagged `apps-v1` before the runs that count. The tag was placed after the 2026-12-10 serial run instead. The run still counts, for this reason: the builds it used were made from app source at commit f3774ed, and `apps/`, `shared/` and `vendor/` have not changed since (`git log -- apps shared vendor`). `apps-v1` points at a commit whose app source is identical. The build hashes are in `results/2026-12-10/BUILDS.md`. Later runs must use builds with those hashes, or a new tag with its own amendment.
 
+
+### 6. 2026-12-11: no physical phones in this edition
+
+The owner decided to publish without the physical-phone runs. What changes:
+
+- **Section 6 (performance) is not measured.** Section 2 allows performance numbers only from physical phones, so this edition publishes no frame times, hitches, CPU or time-to-first-card from a recording. Section D of the matrix says "not measured" in every cell. Rows are not removed.
+- **Section 5 (stress) runs on the iOS simulator and the Android emulator**, as section 2 already allows. Every stress cell says which. "JavaScript blocked" is not measured: it needs a 60 fps screen recording, and simulator and emulator recordings drop frames on their own, so they cannot show whether the card kept moving.
+- **The flick on iOS (f11) is not checked**, by hand or otherwise. The iOS cells for f11 say "not checked".
+- **`DEVICES.md`** lists the simulator and the emulator instead of phones.
+- **Timings from the simulator and the emulator** (5,000 cards, first card) are reported only as "indicative, not a performance result", with 3 runs each.
+
+A later edition with physical phones gets its own amendment and replaces these cells; the old ones go into `CORRECTIONS.md`.
+
+### 7. 2026-12-11: a "three drags in a row" row (f16)
+
+None of flows f01 to f15 makes more than one drag swipe on the same deck. The Android stress run showed that rn-swiper-list commits only the first one there, so the row was missing, not just the result. `flows/f16-three-drags.yaml` was added after the result was seen; this is said here because a row added after a result is weaker evidence than a row fixed in advance. It runs like every feature flow: 3 runs per app per platform, Yes means 3 passes in a row. The apps are unchanged (`apps-v1`).
