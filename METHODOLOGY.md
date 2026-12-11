@@ -133,3 +133,9 @@ None of flows f01 to f15 makes more than one drag swipe on the same deck. The An
 ### 9. 2026-12-11: history rewritten before publishing, to remove local paths
 
 The Maestro logs held the author's local file paths (home folder and project folders). Before the repository was first published, every commit was rewritten to replace them with `<repo>`, `<DerivedData>`, `<android-sdk>` or `~`. Nothing else changed. `method-v1` kept its hash (no paths before it). Every later commit got a new hash; the app-source commit cited in amendment 5 and `BUILDS.md` is now `e68bd65` (was `f3774ed`). `scripts/run-flows.sh` now writes logs without these paths.
+
+### 10. 2026-12-11: the published nitro-ui-card-swipe 0.1.0 is not the tested tarball
+
+Section 1 says nitro-ui-card-swipe 0.1.0 is tested as a packed tarball until published. The tarball in `apps/nitro-card-swipe/vendor/` was packed from the package at commit `8ef1f76`. Before publishing, its author fixed the bug this comparison found (a `cards` or `cardIndex` change during a fly-out lost `onSwiped`), in commit [`4bf3d7d`](https://github.com/JaydeepAgravat/nitro-ui-card-swipe/commit/4bf3d7d). The published 0.1.0 equals `4bf3d7d` byte for byte (all 15 files). It differs from the tested tarball only in `src/Engine.ts` and `src/CardSwipe.tsx`.
+
+Only the cells about that bug were checked again, with the same repro on the Android emulator (3 of 3 runs) and the package's own harness on the iOS simulator (35 of 35 tests). Every other cell in the column was measured on the tested tarball and was not rerun. The apps, their builds and `apps-v1` are unchanged. The cells that changed are in CORRECTIONS.md.
