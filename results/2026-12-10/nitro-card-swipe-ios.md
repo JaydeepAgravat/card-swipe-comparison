@@ -20,3 +20,5 @@
 
 - s01-triple: Index: 2;Last: right p1;Swiped: 2  Aborted: 0  All: 0  Tap: 0;
 - s02-big-deck: First card: 27 ms;
+
+**Note added 2026-12-11:** f11 was not checked by hand after all (METHODOLOGY, amendment 6); the f11 iOS cells say "not checked".

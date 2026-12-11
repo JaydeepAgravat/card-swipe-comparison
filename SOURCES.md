@@ -21,3 +21,8 @@ Read from the npm tarball only. Nothing from its GitHub repository was cloned, d
 ## Install scripts
 
 Both tarballs were downloaded with `npm pack --ignore-scripts`. Neither declares `preinstall`, `install` or `postinstall`.
+
+## Downloads and release dates in the matrix
+
+- Downloads, 2026-11-10 to 2026-12-09, fetched 2026-12-11 from `https://api.npmjs.org/downloads/point/last-month/<package>`: react-native-deck-swiper 85,046; rn-swiper-list 56,609.
+- Release dates from `npm view <package> time`: react-native-deck-swiper 2.0.19 on 2025-08-12, rn-swiper-list 3.0.0 on 2025-10-19.

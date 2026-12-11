@@ -6,7 +6,7 @@ A reproducible comparison of three card swipe libraries:
 - [rn-swiper-list](https://www.npmjs.com/package/rn-swiper-list) 3.0.0, for React Native
 - nitro-ui-card-swipe 0.1.0, for NitroUI
 
-**Written by the author of nitro-ui-card-swipe.** Bias is possible. That is why every cell links to the code or test behind it, the method is committed before any measurement, and corrections are welcome ([CORRECTIONS.md](CORRECTIONS.md)).
+**Written by the author of nitro-ui-card-swipe.** Bias is possible. That is why every cell names the flow, result or source reading behind it, the method was committed before the runs (with every later change listed as an amendment, including two made after results were seen), and corrections are welcome ([CORRECTIONS.md](CORRECTIONS.md)).
 
 **The most important row:** the two React Native libraries work in any React Native or Expo app. nitro-ui-card-swipe works only in NitroUI apps, a young (0.x) framework. If your app is React Native, nitro-ui-card-swipe is not an option for you, whatever the rest of the table says.
 

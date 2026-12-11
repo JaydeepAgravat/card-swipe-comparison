@@ -20,3 +20,7 @@
 
 - s01-triple: Index: 3;Last: right p2;Swiped: 3  Aborted: n/a  All: 0  Tap: 0;
 - s02-big-deck: First card: 13198 ms;
+
+**Note added 2026-12-11:** f11 was not checked by hand after all (METHODOLOGY, amendment 6); the f11 iOS cells say "not checked".
+
+**Note added 2026-12-11:** s02-big-deck was measured again on 2026-12-11, 3 runs: 9,738 to 9,905 ms (`results/2026-12-11/stress-ios.md`). The matrix uses those runs; this single run is kept as recorded.

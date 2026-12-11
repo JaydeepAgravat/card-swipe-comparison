@@ -123,3 +123,9 @@ A later edition with physical phones gets its own amendment and replaces these c
 ### 7. 2026-12-11: a "three drags in a row" row (f16)
 
 None of flows f01 to f15 makes more than one drag swipe on the same deck. The Android stress run showed that rn-swiper-list commits only the first one there, so the row was missing, not just the result. `flows/f16-three-drags.yaml` was added after the result was seen; this is said here because a row added after a result is weaker evidence than a row fixed in advance. It runs like every feature flow: 3 runs per app per platform, Yes means 3 passes in a row. The apps are unchanged (`apps-v1`).
+
+### 8. 2026-12-11: three changes after the internal review
+
+- **Cards mounted for 5,000 items** is read from the source only. Section 5 says to count them from a view-hierarchy dump, but the dumps (Maestro, uiautomator) list only visible views: every app showed 3 cards, including one that mounts all 5,000 with opacity 0. So the dumps cannot answer the question.
+- **Evidence per cell.** Section 8 says every cell links to its evidence. Instead, each cell names it: a flow number (file in `flows/`, marks in `results/`), "source" (the library's file in `audit/`), or the section's results folder. A link per cell would repeat the same few links hundreds of times.
+- **f11 on iOS** is "not checked" (amendment 6). The iOS result files of 2026-12-10 still say "by hand on iOS" from before that amendment; a note in each file says so.
