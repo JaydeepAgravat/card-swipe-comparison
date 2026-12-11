@@ -92,7 +92,7 @@ Simulator and emulator only, one run each unless stated ([results/2026-12-11/](r
 | Android animator scale 0× and 5×, 20 drags each (emu) | 20 of 20 at both | not measurable (f16) | 20 of 20 at both |
 | JavaScript blocked: does the drag keep moving | not measured; source: no (drag runs on JavaScript) | not measured; source: yes (UI-thread worklets) | not measured; source: no (NitroUI runs JavaScript on the main thread) |
 | JavaScript blocked: does the fly-out keep moving | not measured; source: yes (native driver) | not measured; source: yes | not measured; source: **no on Android** (NitroUI animators stop), yes on iOS |
-| Native memory kept per swipe, Android | not measured | not measured | about 0.47 MB per 100 swipes (the package's own benchmark, emu; NitroUI animators keep about 1 KB each) |
+| Native memory kept per swipe, Android | not measured | not measured | native heap level after warm-up; total memory (PSS) up about 1.3 MB per 100 swipes, cause not traced (the package's own benchmark, emu, after a forced GC) |
 | Memory after 500 swipes, iOS | not measured | not measured | not measured |
 
 ## D. Performance
